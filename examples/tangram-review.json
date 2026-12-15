@@ -1,0 +1,11 @@
+{
+  "problem": {
+    "kind": "tangram-square",
+    "given": { "min": 2, "max": 5, "unit": "types", "distinguishSize": true }
+  },
+  "learned": ["조각 세기", "모양과 크기 비교"],
+  "studentAnswer": {
+    "count": 6,
+    "combinations": ["aabc", "aabd", "aabe", "aac", "aacde", "aabbcde"]
+  }
+}
