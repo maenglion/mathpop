@@ -1,3 +1,4 @@
+import {compareDrawings} from "../explorations/review.js";
 import {domains} from "./problems.js";
 export {extractTangramProblem} from "./tangram-text.js";
 
@@ -147,6 +148,13 @@ export function gradeAnswer(problem, studentAnswer, options) {
       comparisons = review.interpretations.map(v => compareCombinations(v.groups,combinations));
       matching = matches(review,count).filter(i => Object.values(comparisons[i]).every(a => !a.length));
     }
+  }
+  if (problem?.kind==="grid-dots" && (problem.given?.requireDrawings ||
+      (studentAnswer && typeof studentAnswer==="object"))) {
+    comparisons = compareDrawings(problem,studentAnswer,review);
+    readable = comparisons!==null;
+    matching = readable ? comparisons.flatMap((result,i)=>
+      Object.values(result).every(items=>items.length===0) ? [i]:[]) : [];
   }
   const verdict = !review.canGrade || !readable ? "hold" : matching.length ? "correct":"incorrect";
   return {verdict,matching,comparisons,review};

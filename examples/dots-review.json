@@ -1,0 +1,8 @@
+{
+  "problem": {
+    "kind": "grid-dots",
+    "given": {"size": 5, "target": 5},
+    "unresolved": ["예시만 주어졌고 안쪽 칸의 값은 명시하지 않았다."]
+  },
+  "studentAnswer": 10
+}

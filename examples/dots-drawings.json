@@ -1,0 +1,7 @@
+{
+  "problem": {
+    "kind": "grid-dots",
+    "given": {"size": 4, "target": 3, "rule": "product", "requireDrawings": true}
+  },
+  "studentAnswer": {"drawings": [[[0,2]], [[2,0]], [[0,0],[0,1]], [[1,0],[0,0]]]}
+}

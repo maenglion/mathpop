@@ -50,6 +50,8 @@ CLI의 입력은 `{problem, learned?, answerKey?, studentAnswer?}` 형태다. �
 
 ## 자동 검증 범위
 
+새로운 모눈칸, 지오보드, 주사위 경로, 원 나누기의 입력은 [추가 활동 규격](expansion-review.md)을 따른다.
+
 | kind | given | 범위와 기준 |
 | --- | --- | --- |
 | `tangram-square` | `min,max,unit?,distinguishSize?` | 표준 칠교판 한 벌, 회전·뒤집기 허용. 조합별 실제 정사각형 구성 여부를 계산한다. |

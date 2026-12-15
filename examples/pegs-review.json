@@ -1,0 +1,8 @@
+{
+  "problem": {
+    "kind": "geoboard-trapezoids",
+    "given": {"size": 4},
+    "unresolved": ["참조 그림의 중복 기준이 확인되지 않았다."]
+  },
+  "studentAnswer": 22
+}

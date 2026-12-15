@@ -1,3 +1,4 @@
+import {explorationDomains} from "../explorations/review.js";
 import {countPaths, nextMoves} from "../catalan-path/index.js";
 import {enumerateSquareSets, groupSquares} from "../tangram/squares.js";
 
@@ -71,6 +72,7 @@ function remainders({min,max,conditions}) {
 }
 
 export const domains = {
+  ...explorationDomains,
   "tangram-square": {
     required: ["min","max"], choices: {unit:countUnit, distinguishSize:sizeRule},
     skills: ["조각 세기","모양과 크기 비교"], prepare:tangram
