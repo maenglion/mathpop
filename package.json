@@ -6,7 +6,8 @@
   "scripts": {
     "test": "node --test",
     "review": "node scripts/review-problem.js",
-    "verify:explorations": "node scripts/check-explorations.js"
+    "verify:explorations": "node scripts/check-explorations.js",
+    "build:paper": "node scripts/build-paper.js"
   },
   "engines": {
     "node": ">=18"

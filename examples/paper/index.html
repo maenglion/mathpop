@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MathPop · 색종이 실험실</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#00b391" d="M3 7 19 4 37 11 32 35 12 36Z"/><path fill="#9dea86" d="m3 7 20 9 9 19Z"/><path fill="#fff" d="m19 4 4 12 14-5Z"/></svg>Math<span>Pop</span></div><div class="course">평면도형 <span> / </span> 접기와 대칭</div>
+<button id="save" class="outline">그림 저장</button></header>
+<main>
+<div class="intro"><div><h1>색종이 실험실</h1><p id="lead">종이에 선을 긋고, 빗금 친 쪽을 접어 보세요.</p></div>
+<div class="history"><button id="undo" aria-label="한 단계 되돌리기">↶ 되돌리기</button><button id="redo" aria-label="다시 실행">↷ 다시</button><button id="reset">새 종이</button></div></div>
+<div class="layout">
+<section class="tabletop" aria-label="색종이 작업판">
+<div class="stagebar"><span id="counter">접은 횟수 0</span><label><input id="snap" type="checkbox" checked> 눈금 맞춤</label></div>
+<svg id="board" role="img" aria-label="색종이 위를 드래그하거나 두 점을 눌러 선을 그으세요." viewBox="-10 -10 120 120" preserveAspectRatio="xMidYMid meet">
+<defs>
+ <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+  <rect width="4" height="4" fill="#fff" opacity=".12"/><path d="M0 0V4" stroke="#fff" stroke-width="1.2" opacity=".8"/>
+ </pattern>
+ <filter id="shade" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="1.25" stdDeviation="1.45" flood-color="#1c2552" flood-opacity=".16"/></filter>
+</defs>
+<g id="paper" filter="url(#shade)"></g><g id="overlay"></g>
+</svg>
+<div class="caption"><span id="message" role="status" aria-live="polite"></span></div>
+</section>
+<aside>
+<div class="tools" role="group" aria-label="도구">
+<button data-mode="fold" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3Z M3 3l18 18 M5 13h6v6"/></svg>접기</button>
+<button data-mode="cut" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8 8l13 12M8 16 21 4"/></svg>직선 자르기</button>
+<button data-mode="punch" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2 22 12 12 22 2 12Z M12 7l5 5-5 5-5-5Z"/></svg>모양 오리기</button>
+</div>
+<div class="controls">
+<div id="lines">
+<h2 id="lineTitle">접는 선</h2>
+<div class="presets" role="group" aria-label="빠른 선 선택">
+<button data-line="v" aria-label="세로 반"><b>│</b>세로</button>
+<button data-line="h" aria-label="가로 반"><b>─</b>가로</button>
+<button data-line="d" aria-label="왼쪽 위에서 오른쪽 아래로"><b>╲</b>대각선</button>
+<button data-line="a" aria-label="왼쪽 아래에서 오른쪽 위로"><b>╱</b>대각선</button>
+</div>
+<button id="flip" class="outline wide">⇄　빗금 반대쪽으로</button>
+</div>
+<div id="shapes" hidden>
+<h2>오릴 모양</h2>
+<div class="presets" role="group" aria-label="모양 선택">
+<button data-shape="diamond" aria-pressed="true"><b>◇</b>마름모</button>
+<button data-shape="triangle"><b>△</b>삼각형</button>
+<button data-shape="circle"><b>○</b>원</button>
+<button data-shape="square"><b>□</b>네모</button>
+</div>
+<label class="range">크기<input id="radius" type="range" min="4" max="40" value="15" step="1"></label>
+</div>
+<div id="autoRow" hidden><label><input type="checkbox" id="auto" checked> 자르면 바로 펼치기</label></div>
+<div class="primary"><button id="apply" class="main wide">빗금 쪽 접기</button></div>
+<div class="duo"><button id="once" class="outline">한 번 펼치기</button><button id="open" class="outline">모두 펼치기</button></div>
+</div>
+<div class="swatches" role="group" aria-label="색종이 색상"><h2>종이 색</h2><div id="colors"></div></div>
+<div class="lesson"><div><span>오늘의 탐구</span><h2>한 번 오리면 몇 개가 생길까?</h2><p>두 번 접고 같은 모양을 오려요. 위치만 바꾸면 구멍 수가 달라질까요?</p></div>
+<div class="locations"><button data-location="center">가운데</button><button data-location="edge">접는 선</button><button data-location="corner">두 선의 교점</button></div></div>
+</aside>
+</div>
+<div class="trail"><h2>내 작업 순서</h2><ol id="log"></ol><button id="record" class="outline">순서 저장</button></div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,7 +1,13 @@
 # MathPop — 수학이 톡 풀리는 감각
 
 소울스펙트럼의 사고력 수학 교구를 위한 UI 독립형 로직 저장소.
-기존 Manus UI와 연결하여 사용할 JavaScript 모듈이며 프런트엔드 화면, 배포 설정, 개인정보는 포함하지 않는다.
+기존 Manus UI에서 쓸 수 있는 JavaScript 모듈과 조작 예시를 제공한다.
+
+## 색종이 실험실
+
+[Manus 구현 요청서](docs/paper-manus.md) · [실행 예시](examples/paper) · [기하 엔진](src/paper/index.js)
+
+선을 긋고 빗금 쪽을 접은 뒤, 직선으로 자르거나 모양을 오려 역순으로 펼친다. `npm run build:paper`로 만든 `dist/MathPop_Paper.html`을 브라우저에서 열면 된다.
 
 ## 사고력 수학 0.2
 
