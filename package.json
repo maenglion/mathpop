@@ -7,6 +7,7 @@
     "test": "node --test",
     "review": "node scripts/review-problem.js",
     "verify:explorations": "node scripts/check-explorations.js",
+    "build:strategy": "node scripts/build-strategy.js",
     "build:paper": "node scripts/build-paper.js"
   },
   "engines": {

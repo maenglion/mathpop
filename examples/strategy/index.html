@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MathPop · Strategy</title>
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.55 "Malgun Gothic",system-ui,sans-serif;color:#17383d;background:#eef5f2;--mint:#08745e;--line:#d8e4e1}
+body,p,h1,h2{margin:0;word-break:keep-all}
+header,main{width:min(1040px,94%);margin:auto}
+header,.settings,.line,.actions,.group,.heap,.nav{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header{padding:22px 0 17px;justify-content:space-between}
+.brand{color:#13463d;font-size:26px;letter-spacing:-1px;font-weight:900}
+.brand b{color:#02967a}header button{padding:5px 12px}
+button,select{font:inherit;color:inherit;background:white;border:1px solid var(--line);border-radius:12px;min-height:42px;padding:8px 14px;cursor:pointer;font-weight:650;font-size:14px}
+button:focus-visible,select:focus-visible{outline:3px solid #be7b28;outline-offset:3px}
+button:hover:enabled{background:#e2f4ec}
+button:disabled{cursor:default}
+button.solid{color:white;background:var(--mint);border-color:var(--mint)}
+button.solid:hover:enabled{background:#005849}
+.settings{padding:16px;background:#163d42;color:white;border-radius:18px}
+.settings select{background:#285057;border-color:#517478;color:#fff}
+.settings #reset{margin-left:auto;color:#153d41}
+.grid{display:grid;grid-template-columns:minmax(0,1.88fr) minmax(260px,1fr);gap:16px;margin:16px auto 30px;align-items:start}
+section,aside{border-radius:22px;border:1px solid var(--line);background:#fff;padding:clamp(16px,2.5vw,28px)}
+h1{font-size:clamp(20px,3vw,26px);letter-spacing:-.5px}h2{font-size:17px}
+p{margin:9px 0 16px;color:#446468;font-size:15px}
+.line{justify-content:space-between}
+#badge,.mini{border-radius:9px;padding:5px 10px;background:#e2f6ec;color:#09664e;font-size:13px;font-weight:700}
+#board{background:#f7faf9;border-radius:18px;padding:clamp(10px,3vw,25px);min-height:212px;display:grid;align-content:center;gap:10px}
+.numbers,.choc{display:grid;gap:5px}
+.numbers{grid-template-columns:repeat(8,minmax(0,1fr))}
+.numbers span{border-radius:8px;display:grid;place-items:center;font-weight:670;min-height:40px;color:#73918c;border:1px dashed #d6e6e1}
+.numbers .student{background:#b7efdc;color:#075043;border-color:transparent}
+.numbers .bot{background:#ddd9fa;color:#554696;border-color:transparent}
+.numbers .last{border:2px solid #e89358}
+.choc{grid-template-columns:repeat(4,minmax(0,1fr));width:min(100%,335px);margin:auto}
+.choc button{aspect-ratio:1.35;min-height:36px;background:#945635;color:#ffdfbb;border:4px outset #bb7049;padding:3px;font-size:14px}
+.choc .poison{background:#8f3542;border-color:#b44e55;color:white}
+.choc button:hover:enabled,.choc button.mark{background:#e6aa61;color:#50270e}
+.heap{align-items:center;gap:6px}
+.heap b{width:26px}
+.heap button{border-radius:50%;background:#2d8c78;color:white;border:0;width:41px;height:41px;padding:0;font-size:14px}
+.heap button:hover:enabled,.heap button.mark{background:#da8b37}
+.actions{margin-top:16px}
+.actions button{flex:1;min-width:76px}
+#tip{margin-bottom:0;color:#3f6365;min-height:26px}
+#question{background:#f3f6ec;padding:15px;border-radius:14px;margin-top:18px}
+#question p{color:#405123}
+#question button{font-size:13px;padding:8px 10px}
+#records{display:grid;gap:6px;max-height:460px;overflow:auto;margin:14px 0}
+#records button{display:flex;gap:10px;align-items:center;text-align:left;font-size:13px;min-height:36px;border-width:1px;padding:7px 9px}
+#records button.active{border:2px solid #10816f;background:#e0f6ee}
+#records button.bot{color:#584b96}
+#records button.student{color:#0c705c}
+#records button span{color:#6a8784;font-variant-numeric:tabular-nums}
+#records button b{margin-left:auto;color:#a96014}
+#status{color:#09664e;font-size:15px;font-weight:700}
+[hidden]{display:none!important}
+@media(max-width:750px){.grid{grid-template-columns:1fr}header{padding:12px 0}.settings{gap:6px;padding:10px}.settings select{flex:auto;min-width:0;font-size:13px;padding:8px}#records{max-height:220px}.numbers span{font-size:13px}.actions button{padding:9px 5px;font-size:13px}.heap button{width:35px;height:35px;min-height:35px}}
+</style>
+</head>
+<body>
+<header><div class="brand">Math<b>Pop</b></div><button id="language">English</button></header>
+<main>
+<div class="settings"><select id="game"></select><select id="level"></select><select id="first"></select><button id="reset"></button></div>
+<div class="grid">
+<section>
+<div class="line"><h1 id="heading"></h1><span id="badge"></span></div><p id="instructions"></p>
+<div id="board"></div><div id="moves" class="actions"></div>
+<p id="tip" aria-live="polite"></p>
+<div id="question" hidden><h2 id="status"></h2><p id="thought"></p>
+<div class="group"><button id="hint"></button><button class="solid" id="retry"></button></div></div>
+</section>
+<aside><div class="line"><h2 id="historyTitle"></h2><button id="save"></button></div>
+<p id="how"></p><div id="records"></div><button id="original" hidden></button></aside>
+</div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

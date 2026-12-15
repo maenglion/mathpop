@@ -13,7 +13,7 @@
 
 [Manus 연결과 복기 규칙](docs/strategy-manus.md) · [게임 엔진](src/strategy/index.js) · [한 판의 예시](examples/strategy/round.json)
 
-숫자 이어 말하기, 초콜릿 쪼개기, 여러 더미 님 게임에서 연습·마스터 봇과 단계별 힌트를 사용한다. 이길 기회가 있었던 첫 실수를 찾아 원래 판을 보존하고 다시 둔다.
+숫자 이어 말하기, 초콜릿 쪼개기, 여러 더미 님 게임에서 연습·마스터 봇과 단계별 힌트를 사용한다. 이길 기회가 있었던 첫 실수를 찾아 원래 판을 보존하고 다시 둔다. `npm run build:strategy`로 만든 `dist/MathPop_Strategy.html`에서 세 게임을 한국어·영어로 실행하고 실제 선택 순서를 JSON으로 저장한다.
 
 ## 사고력 수학
 
