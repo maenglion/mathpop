@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "activity": "strategy",
+  "rules": {
+    "kind": "count",
+    "target": 7,
+    "max": 3,
+    "lastWins": false
+  },
+  "first": "student",
+  "level": "beginner",
+  "slipRate": 0.35,
+  "moves": [
+    "1",
+    "2",
+    "1",
+    "1",
+    "1",
+    "1"
+  ]
+}
