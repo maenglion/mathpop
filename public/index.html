@@ -38,13 +38,13 @@ input:focus,textarea:focus,select:focus{outline-color:var(--spring)}
 .tip:hover,.tip:focus-visible{background:white;color:#247c6c}
 #countTip{position:fixed;z-index:10;pointer-events:none;padding:6px 10px;background:#203633;color:white;border-radius:6px;box-shadow:0 3px 10px #12342c22;font-size:13px;white-space:nowrap}
 </style>
-<header><div class="bar"><span class="logo" data-i="leaf"></span><span class="brand">수학의 봄</span><span class="push muted" id="notice"></span><button onclick="restore.click()"><span data-i="up"></span>불러오기</button><button onclick="backup()"><span data-i="down"></span>백업</button><input hidden type=file id="restore" accept=".json"></div></header>
-<main><div class="row hero"><div><h1>학생 인수인계</h1><p>학생별 학습 진도와 인계사항입니다. 채워주실 수 있는 부분만 채워주시면 됩니다.</p></div><button class="primary push" onclick="edit(-1)"><span data-i="plus"></span>학생 추가</button></div>
+<header><div class="bar"><span class="logo" data-i="leaf"></span><span class="brand">수학의 봄</span><span class="push muted" id="notice"></span><div id="sessionBar" class="row" hidden><button onclick="location.reload()">나가기</button></div></div></header>
+<form id="gate" class="card pad" style="width:min(430px,92%);margin:10vh auto"><h2>학생 인수인계</h2><p style="margin:12px 0 24px">전달받은 접속 코드로 인수인계 표를 열어 주세요.</p><label>접속 코드<input type="password" name="pass" required autocomplete="off"></label><p class="danger" role="alert" id="problem"></p><button class="primary" style="width:100%;margin-top:16px">인수인계 표 열기</button></form><main hidden><div class="row hero"><div><h1>학생 인수인계</h1><p>학생별 학습 진도와 인계사항입니다. 채워주실 수 있는 부분만 채워주시면 됩니다.</p></div><button class="primary push" onclick="edit(-1)"><span data-i="plus"></span>학생 추가</button></div>
 
 <section class="card"><div class="row summary">관리 학생 <strong id="total"></strong></div><div class="row toolbar"><div class="tabs" id="tabs"></div><div class="push search"><span data-i="search"></span><input id="query" type=search placeholder="학생 이름, 진도, 교재" aria-label="검색"></div></div>
 <div class="scroll"><table><thead><tr><th>학년</th><th>이름</th><th>수업 요일</th><th>현재 과정</th><th>세부 학습현황 <span class="tip" tabindex="0" aria-label="세부 학습현황 작성 개수 안내" aria-describedby="countTip">!</span></th><th>기타 학생정보 <span class="tip" tabindex="0" aria-label="기타 학생정보 작성 개수 안내" aria-describedby="countTip">!</span></th></tr></thead><tbody id="list"></tbody></table></div>
 <div class="row bottom"><span id="count"></span><button class="mini" id="review" onclick="pending()">명단 확인</button><small class="push">학생 이름을 눌러 인수인계 내용을 작성하세요.</small></div></section>
-<details><summary class="muted">이 브라우저에만 저장됩니다 · 개인정보 관리 안내</summary><p>같은 기기와 브라우저에서 같은 파일을 열어 사용하세요. 브라우저 데이터 삭제 시 기록이 사라질 수 있습니다. 백업 파일에는 학생 정보가 평문으로 담기므로 접근이 제한된 곳에 보관하세요. </p></details></main>
+<p style="margin-bottom:40px">저장한 내용은 담당 선생님과 공유됩니다. 작업을 마치면 나가기를 눌러 주세요.</p></main>
 <dialog id="panel"></dialog>
 <div id="countTip" role="tooltip" hidden>전체 항목 중 입력된 개수입니다.</div>
 <script>
@@ -52,13 +52,58 @@ const paths={leaf:'M12 21V11C12 5 16 3 22 3Q22 13 12 12M12 16Q2 16 2 6Q12 6 12 1
 const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=icon(e.dataset.i))
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;').replaceAll('>','&gt;')
-const key='mathpopHandoff1',date=()=>new Date().toLocaleDateString('sv-SE'),grades=['전체','5학년','중1']
+const grades=['전체','5학년','중1']
 let db={rows:[],pending:[]}
-try{db=JSON.parse(localStorage.getItem(key))||db}catch{alert('저장 기록을 읽을 수 없습니다. 백업을 확인하세요.')}
-
-
-
-function save(){try{localStorage.setItem(key,JSON.stringify(db));notice.textContent='저장됨'}catch{alert('브라우저 저장 실패 · 창을 닫기 전에 백업하세요.')}render()}
+let code='',revision='',saving=false
+const gate=document.getElementById('gate')
+const main=document.querySelector('main')
+const sessionBar=document.getElementById('sessionBar')
+async function send(action,data){
+ const res=await fetch('/.netlify/functions/handoff',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,code,revision,data})})
+ if(!res.ok)throw Error(({401:'접속 코드를 확인해 주세요.',409:'다른 선생님이 수정했습니다. 작성 내용을 따로 복사해 두고 새로고침 후 다시 입력해 주세요.',503:'공유 저장소 설정이 필요합니다. 담당자에게 알려 주세요.',502:'Drive 연결이나 CSV 형식을 확인해 주세요.'})[res.status]||'저장소 요청에 실패했습니다.')
+ const result=await res.json()
+ db=result.data
+ revision=result.revision
+ migrate()
+ render()
+}
+gate.onsubmit=async e=>{
+ e.preventDefault()
+ code=gate.elements.pass.value
+ const btn=gate.querySelector('button')
+ btn.disabled=true
+ try{
+  await send('open')
+  gate.reset()
+  gate.hidden=true
+  sessionBar.hidden=main.hidden=false
+  notice.textContent='Drive 연결됨'
+ }catch(err){code='';document.getElementById('problem').textContent=err.message}
+ finally{btn.disabled=false}
+}
+async function save(next){
+ if(saving)return
+ saving=true
+ const form=document.getElementById('record')
+ form.inert=true
+ panel.oncancel=e=>e.preventDefault()
+ const button=form.querySelector('.primary')
+ button.textContent='저장 중…'
+ panel.querySelector('.sticky button').disabled=true
+ try{
+  await send('save',next)
+  notice.textContent='Drive 저장 완료'
+  panel.close()
+ }catch(err){alert('저장을 확인하지 못했습니다. '+err.message)}
+ finally{
+  saving=false
+  form.inert=false
+  panel.oncancel=null
+  button.textContent='저장하기'
+  panel.querySelector('.sticky button').disabled=false
+ }
+}
+window.addEventListener('beforeunload',e=>{if(saving||document.querySelector('#panel[open] form')){e.preventDefault();e.returnValue=''}})
 const levels=['1학년','2학년','3학년','4학년','5학년','6학년','중1','중2','중3','고1','고2','고3']
 const study=['difficulty','homework','traits','memo'],other=['score','needs','personality']
 let grade='전체'
@@ -137,13 +182,9 @@ const extra=field('score','학교 성적','시험일, 평가 종류, 점수 등'
 panel.innerHTML=head(i<0?'학생 추가':esc(r.name)+' · 인수인계')+'<form id="record"><div class="pad">'+
  (p?'<div class="warn">'+esc(p.name)+' · '+esc(p.memo)+'</div>':'')+
  block(1,'기본정보',basic)+block(2,'학습진도',progressFields)+block(3,'세부 학습현황',learning)+block(4,'기타 학생정보',extra)+
- '<small>이름만 입력해도 저장됩니다.</small></div><footer class="pad row">'+(i>=0?'<button type="button" class="plain danger" onclick="dropRow('+i+')">학생 삭제</button>':'')+'<button class="push cancel" type="button" onclick="panel.close()">취소</button><button class="primary">저장하기</button></footer></form>'
+ '<small>이름만 입력해도 저장됩니다.</small></div><footer class="pad row">'+'<button class="push cancel" type="button" onclick="panel.close()">취소</button><button class="primary">저장하기</button></footer></form>'
 document.getElementById('hasEnd').onchange=e=>{document.querySelector('[name=endDate]').disabled=!e.target.checked}
 panel.showModal();panel.scrollTop=0
-document.getElementById('record').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);for(let [k,v] of f)if(k!=='day')r[k]=v.trim();r.endDate=f.get('endDate')||'';r.remark='';r.days=f.getAll('day').join('');r.book=f.getAll('book').map(v=>v.trim()).filter(Boolean).join('\n');if(!r.name)return;if(i<0)db.rows.push(r);else db.rows[i]=r;if(p)db.pending.splice(j,1);panel.close();save()}
+document.getElementById('record').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);for(let [k,v] of f)if(k!=='day')r[k]=v.trim();r.endDate=f.get('endDate')||'';r.remark='';r.days=f.getAll('day').join('');r.book=f.getAll('book').map(v=>v.trim()).filter(Boolean).join('\n');if(!r.name)return;const next=structuredClone(db);if(i<0)next.rows.push(r);else next.rows[i]=r;if(p)next.pending.splice(j,1);save(next)}
 }
-function dropRow(i){if(confirm(db.rows[i].name+' 학생 기록과 발송 이력을 삭제할까요?')){db.rows.splice(i,1);panel.close();save()}}
-function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='수학의봄-'+date()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
-restore.onchange=async()=>{try{let data=JSON.parse(await restore.files[0].text());for(let arr of [data.rows,data.pending])if(!Array.isArray(arr)||!arr.every(r=>r&&r.name&&Object.values(r).every(v=>typeof v==='string')))throw Error();if(confirm('현재 기록 전체를 백업의 '+data.rows.length+'명으로 교체할까요?')){db=data;migrate();save()}}catch{alert('유효한 백업 파일인지 확인하세요.')}restore.value=''}
-render()
 </script></html>
