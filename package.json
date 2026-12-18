@@ -8,7 +8,8 @@
     "review": "node scripts/review-problem.js",
     "verify:explorations": "node scripts/check-explorations.js",
     "build:strategy": "node scripts/build-strategy.js",
-    "build:paper": "node scripts/build-paper.js"
+    "build:paper": "node scripts/build-paper.js",
+    "build:fractions": "node scripts/build-fraction-sharing.js"
   },
   "engines": {
     "node": ">=18"

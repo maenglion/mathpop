@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MathPop · 분수로 나누어 보기</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="resetIcon" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 .8 6M4 4v6h6"/></symbol>
+ <symbol id="sliders" viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="7" r="2.4"/><circle cx="15" cy="17" r="2.4"/></symbol>
+ <symbol id="next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+ <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-1a8 7 0 0 1 16 0v1"/></symbol>
+ <symbol id="disk" viewBox="0 0 24 24"><path d="M10 3a9 9 0 1 0 11 11H10ZM14 2v8h8a10 10 0 0 0-8-8Z"/></symbol>
+</svg>
+<header><div class="bar">
+  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#00b391" d="M3 7 19 4 37 11 32 35 12 36Z"/><path fill="#9dea86" d="m3 7 20 9 9 19Z"/><path fill="white" d="m19 4 4 12 14-5Z"/></svg>Math<span>Pop</span></div>
+  <div class="course">초등 6-1 <i>/</i> 분수의 나눗셈</div>
+  <button id="reset"><svg class="icon" aria-hidden="true"><use href="#resetIcon"/></svg>처음부터</button>
+  <button id="edit" class="outline"><svg class="icon" aria-hidden="true"><use href="#sliders"/></svg>수 바꾸기</button>
+</div></header>
+<main>
+  <div class="intro"><div id="expression"></div>
+    <div><h1 id="question"></h1><p id="instruction"></p></div>
+  </div>
+  <section id="board" aria-label="원을 똑같이 나누는 활동">
+    <ol id="steps" aria-label="활동 단계">
+      <li id="step0"><b>1</b>나누기</li>
+      <li id="step1"><b>2</b>세어 보기</li>
+      <li id="step2"><b>3</b>합치기</li><li id="step3"><b>4</b>약분</li>
+    </ol>
+    <div id="mat">
+      <div class="zone source">
+        <div class="row"><h2><svg class="icon" aria-hidden="true"><use href="#disk"/></svg><span id="original"></span></h2><span id="slices"></span></div>
+        <div class="line" id="sources"></div>
+      </div>
+      <div class="zone tray">
+        <div class="row"><h2><svg class="icon" aria-hidden="true"><use href="#person"/></svg>한 사람의 몫</h2><span id="count"></span></div>
+        <div class="line" id="targets" aria-hidden="true"></div>
+        <div id="groups" aria-hidden="true"></div>
+      </div>
+      <div id="pieces" aria-hidden="true"></div>
+    </div>
+    <div class="actions">
+      <button id="back" aria-label="한 단계 뒤로"><svg class="icon reverse" aria-hidden="true"><use href="#next"/></svg>이전</button>
+      <div id="prompt" aria-live="polite"></div>
+      <div id="options" role="group" aria-label="조각 수 고르기"></div>
+      <button id="forward" class="primary"><span id="forwardText"></span><svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
+    </div>
+  </section>
+  <nav aria-label="다른 문제"><strong>다른 문제</strong><div id="presets">
+    <button data-pair="2,3">2 ÷ 3</button><button data-pair="5,2">5 ÷ 2</button><button data-pair="7,3">7 ÷ 3</button><button data-pair="6,4">6 ÷ 4</button>
+  </div></nav>
+</main>
+<dialog id="settings" aria-labelledby="settingTitle">
+  <form id="change">
+    <h2 id="settingTitle">수 바꾸기</h2>
+    <label>원은 몇 개인가요?<select id="disks"></select></label>
+    <label>몇 명이 나누나요?<select id="people"></select></label>
+    <div class="dialogButtons"><button type="button" id="close">취소</button><button class="primary">새로 시작</button></div>
+  </form>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>

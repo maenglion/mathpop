@@ -3,6 +3,16 @@
 소울스펙트럼의 사고력 수학 교구를 위한 UI 독립형 로직 저장소.
 기존 Manus UI에서 쓸 수 있는 JavaScript 모듈과 조작 예시를 제공한다.
 
+## 분수의 나눗셈
+
+[원으로 나누기](examples/fraction-sharing) · [계산 모듈](src/fraction-sharing/index.js) · [검증](test/fraction-sharing.test.js)
+
+`npm run build:fractions`로 만든 `dist/MathPop_Fractions.html`을 브라우저에서 연다. 서버나 외부 라이브러리 없이 작동한다.
+
+- 원 5개를 2명이 나눌 때 각 원에서 반쪽을 한 개씩 옮긴다. 한 사람의 몫을 세고 나서 두 조각씩 합친다.
+- 6 ÷ 4에서는 1과 4분의 2를 만든 다음 남은 두 조각을 한 묶음으로 본다. 이전 버튼으로 1과 2분의 1과 비교할 수 있다.
+- 원 1~9개, 사람 2~6명으로 바꾸거나 2 ÷ 3, 5 ÷ 2, 7 ÷ 3, 6 ÷ 4를 바로 고를 수 있다.
+
 ## 색종이 실험실
 
 [Manus 구현 요청서](docs/paper-manus.md) · [실행 예시](examples/paper) · [기하 엔진](src/paper/index.js)
