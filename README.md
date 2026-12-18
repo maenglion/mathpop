@@ -3,6 +3,16 @@
 소울스펙트럼의 사고력 수학 교구를 위한 UI 독립형 로직 저장소.
 기존 Manus UI에서 쓸 수 있는 JavaScript 모듈과 조작 예시를 제공한다.
 
+## 수의 지도
+
+[학년별 개념표와 화면](examples/number-map) · [개념과 학년 자료](examples/number-map/terms.js) · [수 분류 모듈](src/number-map/index.js) · [검증](test/number-map.test.js)
+
+`npm run build:numbers`로 만든 `dist/MathPop_Numbers.html`을 브라우저에서 열면 서버 없이 쓸 수 있다.
+
+- 초1부터 중3까지 개념 48개를 함께 보여 준다. 핵심 학년은 용어나 성질을 본격적으로 배우는 때다. 초등과 중등 각 열에는 앞에서 준비하거나 나중에 다시 쓰는 대표 단원을 적었다. 세부 학년은 교과서에 따라 달라질 수 있다.
+- 수를 선택하거나 `-3`, `5/5`, `0.(3)`, `√2`, `π`처럼 직접 입력해 그 수가 속하는 범위를 확인한다.
+- 분수의 분자와 분모를 바꾸며 막대 모형, 분수의 이름, 값의 변화를 비교한다. 확인 문제 6개로 수의 분류와 표현을 구별해 본다.
+
 ## 분수의 나눗셈
 
 [원으로 나누기](examples/fraction-sharing) · [계산 모듈](src/fraction-sharing/index.js) · [검증](test/fraction-sharing.test.js)

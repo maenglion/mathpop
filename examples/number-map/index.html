@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MathPop · 수의 지도</title>
+<meta name="theme-color" content="#f6f8f9">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+  <a href="#map" class="brand" aria-label="MathPop 수의 지도"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#00b391" d="M3 7 19 4 37 11 32 35 12 36Z"/><path fill="#9dea86" d="m3 7 20 9 9 19Z"/><path fill="white" d="m19 4 4 12 14-5Z"/></svg>Math<span>Pop</span></a>
+  <nav aria-label="페이지 안에서 이동"><a href="#map" class="active">수의 지도</a><a href="#forms">분수와 소수</a><a href="#guide">학년별 개념표</a></nav>
+  <button class="quizBtn" id="startQuiz"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="3"/><rect x="9" y="2" width="6" height="4" rx="1" fill="#15383c"/><path d="m8 13 3 3 5-6"/></svg>확인 문제</button>
+ </div>
+</header>
+<main class="wrap">
+<section id="map">
+ <div class="heading">
+  <div><h1>수의 지도</h1><p>수 하나를 골라 보세요. 그 수가 속하는 칸이 함께 표시돼요.</p></div>
+  <a href="#guide" class="gradeJump"><span class="school e">초1–6</span><span class="school m">중1–3</span> 학년별로 보기</a>
+ </div>
+ <div class="choices" id="samples" role="group" aria-label="살펴볼 수 선택"></div>
+ <div class="workspace">
+  <div class="atlas">
+   <div class="world" data-set="실수">
+    <button class="groupName" data-term="실수">실수 <em>ℝ</em><small>중3</small></button>
+    <div class="branches">
+     <div class="rational" data-set="유리수">
+      <button class="groupName" data-term="유리수">유리수 <em>ℚ</em><small>중1</small></button>
+      <div class="integers" data-set="정수">
+       <button class="groupName" data-term="정수">정수 <em>ℤ</em><small>중1</small></button>
+       <div class="intTypes">
+        <button data-set="음의 정수" data-term="음의 정수"><b>음의 정수</b><small>중1</small><span>−3, −2, −1</span></button>
+        <button data-set="0" data-term="0"><b>0</b><small>초1 · 중1</small><span>영</span></button>
+        <button data-set="양의 정수" data-term="양의 정수"><b>양의 정수</b><strong>자연수</strong><small>초3 · 중1</small><span>1, 2, 3, …</span></button>
+       </div>
+      </div>
+      <button class="nonint" data-set="정수가 아닌 유리수" data-term="정수가 아닌 유리수"><span><b>정수가 아닌 유리수</b> <small>중1</small></span><span class="nums">−0.5 &nbsp; ⅓ &nbsp; 1.8</span></button>
+     </div>
+     <button class="irrational" data-set="무리수" data-term="무리수">
+      <span class="groupName">무리수 <small>중3</small></span>
+      <svg viewBox="0 0 144 143" aria-label="한 변이 1인 정사각형의 대각선 길이는 루트 2" role="img">
+       <defs><pattern id="hatch" patternUnits="userSpaceOnUse" width="8" height="8"><path d="M0 8 8 0" stroke="#a996dc" stroke-width=".9"/></pattern></defs>
+       <path d="M26 16H124V114H26Z" fill="#ffffff" stroke="#7756c4" stroke-width="2"/>
+       <path d="M26 16H124L26 114Z" fill="url(#hatch)"/>
+       <path d="M26 114 124 16" stroke="#7445cc" stroke-width="3" stroke-linecap="round"/>
+       <path d="M114 114V104H124" fill="none" stroke="#826aca" stroke-width="1.6"/>
+       <g fill="#593a9b" font-size="16" font-weight="650" text-anchor="middle"><text x="10" y="71">1</text><text x="75" y="135">1</text><text x="92" y="82">√2</text></g>
+      </svg>
+      <span class="irrText">두 정수의 비로<br>나타낼 수 없는 수</span><span class="nums">√2 &nbsp; √3 &nbsp; π</span>
+     </button>
+    </div>
+   </div>
+   <p class="tip"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg>이름을 누르면 뜻과 학년별 학습 내용을 볼 수 있어요.</p>
+  </div>
+  <aside class="inspect" aria-live="polite" aria-atomic="true" id="inspect"></aside>
+ </div>
+</section>
+<section id="forms">
+ <div class="heading"><div><h2>분수와 소수</h2><p>같은 양을 분수와 소수로 쓰면 이름이 어떻게 달라질까요?</p></div><span class="grades"><span class="school e">초3–6</span><span class="school m">중1–2</span></span></div>
+ <div class="panel lab">
+  <div class="labLeft">
+   <div class="compare" id="fractionChoices" role="group" aria-label="분수 예시 선택"></div>
+   <div class="model">
+    <div class="stepper">
+     <div><button data-step="a,-1" aria-label="분자 줄이기">−</button><output id="numerator"></output><button data-step="a,1" aria-label="분자 늘리기">+</button></div>
+     <div><button data-step="b,-1" aria-label="분모 줄이기">−</button><output id="denominator"></output><button data-step="b,1" aria-label="분모 늘리기">+</button></div>
+    </div>
+    <div class="stripArea"><div id="strips"></div><p id="stripLabel"></p></div>
+   </div>
+  </div>
+  <div id="fractionResult" aria-live="polite"></div>
+ </div>
+ <details class="case panel">
+  <summary>‘진분수 ÷ 자연수’에서 어느 분수가 진분수여야 할까요? <small>초6</small></summary>
+  <div class="lesson">
+   <p>수 카드 5, 7, 8, 9 중 세 장을 골라 한 번씩 써요. <b>나누기 기호 앞의 분수</b>부터 확인해요.</p>
+   <div><div><b>조건에 맞지 않아요</b><div class="formula" id="invalid"></div>처음의 9/5가 가분수예요. 몫이 진분수여도 처음 조건을 만족하지 않아요.</div>
+   <div><b>조건에 맞는 최댓값</b><div class="formula" id="valid"></div>8/9는 만들 수 있는 가장 큰 진분수이고, 가장 작은 카드 5로 나눌 수 있어요.</div></div>
+   <p>분모를 7, 8, 9로 정하면 각각 가장 큰 진분수는 5/7, 7/8, 8/9예요. 1까지 모자란 양이 가장 작은 분수는 8/9예요.</p>
+  </div>
+ </details>
+</section>
+<section id="guide">
+ <div class="heading"><div><h2>학년별 개념표 <span id="total"></span></h2><p>같은 개념이 초등과 중등에서 어떻게 이어지는지 비교해 보세요.</p></div>
+ <label class="search"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><input id="search" type="search" aria-label="개념 검색" placeholder="이름이나 예시로 검색"></label></div>
+ <div class="filter" role="group" aria-label="학습 학년 선택" id="filter"></div>
+ <p class="legend">‘핵심’은 그 이름이나 성질을 본격적으로 배우는 학년이에요. 학년을 고르면 핵심 개념을 먼저, 준비와 활용에 해당하는 개념을 그다음에 보여줘요.</p>
+ <div class="panel list">
+  <div class="columnTitles"><span>개념과 예시</span><span>초등에서 배우는 내용</span><span>중등에서 이어지는 내용</span></div>
+  <div id="table"></div>
+ </div>
+ <details class="sources"><summary>학년 표기 기준과 참고 자료</summary>
+ <p>국내 학교 수학 기준으로 자연수는 1부터 시작해요. 교육과정은 학년군으로 묶여 있어, 세부 학년은 교과서와 수업 자료의 대표적인 배열을 따랐어요. 학년은 마지막으로 쓰이는 시점을 의미하지 않아요. 출판사와 적용 교육과정에 따라 배울 때가 달라질 수 있어요.</p>
+ <p>지도에 적힌 학년은 주로 용어를 배우는 때예요. ℝ, ℚ, ℤ는 지도를 읽기 위한 참고 기호예요. ‘자연수’와 ‘양의 정수’ 등은 같은 범위여도 용어별 시점이 달라요.</p>
+ <div id="refs"></div></details>
+</section>
+</main>
+<footer class="wrap"><span>MathPop &nbsp; / &nbsp; 수와 연산</span><a href="#map">맨 위로</a></footer>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="dialogTop"><h2 id="modalTitle"></h2><button id="dismiss" aria-label="닫기">×</button></div><div id="body"></div></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
