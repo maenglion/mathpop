@@ -1,8 +1,12 @@
 [build]
-  publish = "public"
+  base = "."
+  command = "mkdir -p teacher/public && cp teacher/index.html teacher/public/index.html && test -s teacher/public/index.html"
+  publish = "teacher/public"
+
 [[headers]]
   for = "/*"
   [headers.values]
     X-Frame-Options = "DENY"
     Referrer-Policy = "no-referrer"
     Cache-Control = "no-store"
+    X-Robots-Tag = "noindex, nofollow"
