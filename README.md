@@ -3,6 +3,12 @@
 소울스펙트럼의 사고력 수학 교구를 위한 UI 독립형 로직 저장소.
 기존 Manus UI에서 쓸 수 있는 JavaScript 모듈과 조작 예시를 제공한다.
 
+## 기하학 개념 수업
+
+[수업 자료 화면](public/geometry/index.html) · [40쪽 교육과정 대응 및 교사용 검토](docs/geometry-reference.md)
+
+개념별 지도 포인트, 확인 문제, 교사/학생 보기, 피타고라스 재배열과 좌표 변환 교구를 제공한다. 배포 경로는 `/geometry/`이며, 원본 스캔은 화면에서 로컬로 선택한다(서버 전송 없음).
+
 ## 색종이 실험실
 
 [Manus 구현 요청서](docs/paper-manus.md) · [실행 예시](examples/paper) · [기하 엔진](src/paper/index.js)
