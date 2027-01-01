@@ -1,0 +1,693 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MathPop | 수학 이론 요약</title><style>
+:root{color-scheme:light;--ink:#153a35;--muted:#526a65;--teal:#116c60;--line:#d9e5e1;--bg:#f3f7f5}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,sans-serif}header{background:white;border-bottom:1px solid var(--line)}.wide{max-width:1200px;margin:auto;padding:18px 24px}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.spread{justify-content:space-between}a{color:var(--teal)}.brand{font-size:23px;font-weight:850;text-decoration:none}h1{font-size:clamp(28px,4vw,43px);margin:18px 0 5px;line-height:1.2}h2{font-size:29px;margin:12px 0}h3{font-size:17px;margin:0}.muted{color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(250px,325px) minmax(0,1fr);gap:18px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:20px}.side{align-self:start;position:sticky;top:12px}.filters{display:grid;gap:8px;margin-top:12px}input,select,button{font:inherit;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);padding:9px 12px}button{cursor:pointer;font-weight:650}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #398e7e;outline-offset:3px}.list{display:grid;gap:4px;max-height:66vh;overflow:auto}.lesson{text-align:left;border:0;background:transparent;padding:10px;line-height:1.3}.lesson[aria-current=true]{background:#e0f2eb;color:#105c50}.lesson small{display:block;color:var(--muted);margin-top:5px;font-weight:400}.tag,.gift{display:inline-block;padding:4px 9px;border-radius:6px;font-size:13px;font-weight:700;background:#e4f3ee;color:#126658}.gift{color:#77491b;background:#fff1d9}.section{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}.formulas{background:#f0f8f5;border-radius:12px;padding:12px 14px;line-height:1.8;overflow-wrap:anywhere}.formulas li{margin:5px 0}.question{background:#fff7e7;padding:15px;border-radius:12px}.primary{background:var(--teal);color:white;border-color:var(--teal)}[hidden]{display:none!important}footer{padding:24px 0;font-size:14px;color:var(--muted)}@media(max-width:760px){.wide{padding:14px}.layout{display:block}.side{position:static;margin-bottom:12px}.list{max-height:260px}.card{padding:15px}}@media print{header,.side,.hero,footer,.navrow,#show,#answer,.teacherOnly{display:none!important}.layout{display:block}.card{border:0;padding:0}.question{background:white;border:1px solid #aaa}}
+</style></head><body><header><div class="wide row spread"><a class="brand" href="../">MathPop</a><a href="../geometry/">기하학 수업 자료</a><button id="mode">학생 화면</button></div></header><main class="wide"><div class="hero"><h1>수학 이론 요약</h1><p class="muted">수와 연산부터 미적분까지 34개 개념 카드. 한국 교육과정 추천 시점과 영재·사고력 탐구를 구분합니다.</p></div><div class="layout"><aside class="card side"><h3>목차</h3><div class="filters"><input id="search" type="search" placeholder="주제·학년·공식 검색" aria-label="검색"><select id="grade" aria-label="학교급"><option value="">전체 학교급</option><option value="초">초등</option><option value="중">중등</option><option value="고">고등</option></select><select id="gift" aria-label="학습 유형"><option value="">전체 학습 유형</option><option value="gifted">영재·사고력</option><option value="regular">영재 표시 없는 교과</option></select></div><p id="count" class="muted" aria-live="polite"></p><nav id="list" class="list" aria-label="개념 목차"></nav></aside><article id="lesson" class="card"><div class="row spread"><div><span id="meta" class="tag"></span> <span id="badge" class="gift" hidden>영재·사고력</span></div><div class="row navrow"><button id="prev">이전</button><button id="next">다음</button></div></div><h2 id="title"></h2><p id="goal"></p><section class="section"><h3>핵심 공식과 정의</h3><ul id="formulas" class="formulas"></ul></section><section class="section"><h3>원리로 이해하기</h3><p id="principle"></p><h3>예제</h3><p id="example"></p></section><section class="section teacherOnly"><h3>한국 교육과정과 지도 포인트</h3><p id="curriculum"></p></section><section class="section"><h3>확인문제</h3><div class="question"><p id="question"></p><button id="show" class="primary" aria-expanded="false">정답 및 풀이</button><p id="answer" hidden></p></div></section></article><p id="empty" hidden>검색 조건에 맞는 개념이 없습니다.</p></div><footer>교과 추천 시점: 2022 개정 수학과 교육과정 기준. 영재 태그는 MathPop 자체 수업 추천이며 공식 영재원 필수 교육과정이 아닙니다. <a href="https://ncic.re.kr/book/pdfDownload.do?bookIdx=9006" target="_blank" rel="noopener">교육과정 참고</a></footer></main><script>
+const lessons=[
+  {
+    "page": 3,
+    "title": "수의 체계",
+    "grade": "초5~6 · 중1~3 · 고1 공통수학1",
+    "gifted": true,
+    "goal": "자연수, 정수, 유리수, 무리수, 실수, 복소수의 포함 관계를 이해한다.",
+    "formulas": [
+      "자연수: 1, 2, 3, ...",
+      "정수: ..., −2, −1, 0, 1, 2, ...",
+      "유리수: a/b (a,b는 정수, b≠0)",
+      "실수 = 유리수와 무리수의 합집합",
+      "복소수: a+bi (i²=−1)"
+    ],
+    "principle": "유리수는 분수로 표현할 수 있는 수다. 정수 −2도 −2/1이므로 유리수다. 유한소수와 순환소수는 유리수다.",
+    "example": "−11/5는 −2.2이므로 유리수지만 정수는 아니다.",
+    "curriculum": "한국 초·중등 자연수는 보통 1부터 시작한다. 해외의 whole numbers는 0과 양의 정수를 뜻한다. 복소수는 고1; 수 집합 분류 퍼즐은 영재 탐구.",
+    "question": "0, −7, 3/4, √2를 정수·유리수·무리수로 각각 분류하라.",
+    "answer": "0과 −7은 정수이자 유리수, 3/4는 유리수, √2는 무리수."
+  },
+  {
+    "page": 4,
+    "title": "기본 연산",
+    "grade": "초1~6 · 중1",
+    "gifted": false,
+    "goal": "덧셈·뺄셈·곱셈·나눗셈 및 연산 순서를 연결한다.",
+    "formulas": [
+      "a+b=b+a",
+      "(a+b)+c=a+(b+c)",
+      "a×b=b×a",
+      "a(b+c)=ab+ac",
+      "a÷b=a/b (b≠0)",
+      "괄호 → 거듭제곱 → 곱셈·나눗셈 → 덧셈·뺄셈"
+    ],
+    "principle": "곱셈은 같은 양의 반복, 나눗셈은 분배 또는 몇 묶음인지 세는 과정이다. 같은 우선순위는 왼쪽부터 계산한다.",
+    "example": "24÷6×2=4×2=8.",
+    "curriculum": "PEMDAS는 영어 기억법이며 곱셈이 나눗셈보다 먼저라는 뜻이 아니다. 음수 연산은 중1에서 연결한다.",
+    "question": "18−12÷3×2의 값은?",
+    "answer": "18−8=10."
+  },
+  {
+    "page": 5,
+    "title": "분수와 소수",
+    "grade": "초3~6 · 중1~2",
+    "gifted": false,
+    "goal": "분수는 전체에 대한 부분뿐 아니라 몫과 수직선 위의 수로도 해석한다.",
+    "formulas": [
+      "a/b=c/d ↔ ad=bc (b,d≠0)",
+      "a/b+c/d=(ad+bc)/(bd)",
+      "a/b×c/d=ac/(bd)",
+      "a/b÷c/d=ad/(bc) (c≠0)",
+      "유한소수: 기약분수 분모의 소인수가 2, 5뿐"
+    ],
+    "principle": "나눗셈은 몇 묶음인지 묻는다. 5÷(1/2)는 5 안에 반쪽이 몇 개 있는지 세므로 10이다.",
+    "example": "3/4+1/6=9/12+2/12=11/12.",
+    "curriculum": "초등 분수의 연산과 중2 순환소수는 구분한다. 음수 분수와 크기 비교는 수직선으로 보강.",
+    "question": "−4/3과 −1 중 어느 수가 큰가?",
+    "answer": "−1. 수직선에서 −1이 −4/3보다 오른쪽이다."
+  },
+  {
+    "page": 6,
+    "title": "백분율과 비율",
+    "grade": "초6 · 중1 · 고등 경제 수학",
+    "gifted": false,
+    "goal": "비는 두 양의 비교, 비율은 비교하는 양을 기준량으로 나눈 값이다.",
+    "formulas": [
+      "비율=비교하는 양/기준량",
+      "백분율=비율×100%",
+      "변화율=(새 값−원래 값)/원래 값",
+      "할인 가격=정가×(1−할인율)",
+      "단리 원리합계=P(1+rt)",
+      "복리 원리합계=P(1+r)^n"
+    ],
+    "principle": "기준량이 무엇인지 먼저 확인한다. 같은 20%라도 기준량이 다르면 변화한 양도 달라진다.",
+    "example": "80의 25%는 20; 100에서 20% 증가 후 20% 감소하면 96.",
+    "curriculum": "비례식·비례배분은 초6. 단리·복리의 일반식은 경제 수학이나 수열로 연결하며, 연속 변화율은 확장이다.",
+    "question": "8만 원 상품을 15% 할인하면 얼마인가?",
+    "answer": "68,000원."
+  },
+  {
+    "page": 7,
+    "title": "지수와 거듭제곱",
+    "grade": "중1~2 · 고등 대수",
+    "gifted": false,
+    "goal": "거듭제곱은 반복 곱셈을 짧게 표현한다.",
+    "formulas": [
+      "a^m×a^n=a^(m+n)",
+      "(a^m)^n=a^(mn)",
+      "(ab)^n=a^n b^n",
+      "a^m/a^n=a^(m−n) (a≠0)",
+      "a^0=1 (a≠0)",
+      "a^(−n)=1/a^n",
+      "양의 a에서 a^(1/n)=n제곱근 a"
+    ],
+    "principle": "밑이 같은 곱셈은 반복 횟수를 합한다. 나눗셈 법칙을 유지하려면 a^0=1이 된다.",
+    "example": "3^5/3^2=3^3=27.",
+    "curriculum": "중2는 주로 자연수 지수의 법칙. 0·음의 지수와 유리수 지수는 대수에서 체계화한다. 0^0은 이 법칙 대상이 아니다.",
+    "question": "2^3×2^4÷2^5의 값은?",
+    "answer": "2²=4."
+  },
+  {
+    "page": 8,
+    "title": "제곱근과 세제곱근",
+    "grade": "중3 · 고등 대수",
+    "gifted": false,
+    "goal": "제곱근과 근호의 값, 홀수 제곱근의 성질을 구별한다.",
+    "formulas": [
+      "√a≥0 (a≥0)",
+      "x²=a의 실근은 ±√a (a>0)",
+      "√(a²)=절댓값 a",
+      "√(ab)=√a√b (a,b≥0)",
+      "세제곱근 a는 x³=a의 유일한 실근",
+      "√(a/b)=√a/√b (a≥0,b>0)"
+    ],
+    "principle": "√9는 3 하나지만 9의 제곱근은 3과 −3이다. 음수를 세제곱하면 음수가 되므로 음수의 세제곱근은 실수로 존재한다.",
+    "example": "√72=6√2; 세제곱근 −27=−3.",
+    "curriculum": "중3은 제곱근, 근호 연산, 무리수 중심. 일반 n제곱근·유리 지수는 고등 대수.",
+    "question": "√((-5)²)+√16의 값은?",
+    "answer": "5+4=9."
+  },
+  {
+    "page": 9,
+    "title": "대수의 기초",
+    "grade": "중1~2",
+    "gifted": false,
+    "goal": "문자로 수량을 표현하고 식의 구조를 파악한다.",
+    "formulas": [
+      "동류항: ax+bx=(a+b)x",
+      "분배법칙: a(b+c)=ab+ac",
+      "대입: x에 값을 넣어 계산",
+      "단항식·다항식·계수·상수항·차수"
+    ],
+    "principle": "문자는 모르는 수뿐 아니라 변할 수 있는 양을 나타낸다. 같은 문자 부분을 가진 항만 합친다.",
+    "example": "2(3x−4)+x=7x−8.",
+    "curriculum": "한국에서는 문자와 식, 식의 값, 일차식의 계산 순으로 익힌다. 식과 방정식을 구분한다.",
+    "question": "x=−2일 때 3x²−2x+1은?",
+    "answer": "17."
+  },
+  {
+    "page": 10,
+    "title": "곱셈 공식과 인수분해",
+    "grade": "중3 · 고1 공통수학1",
+    "gifted": true,
+    "goal": "전개와 인수분해는 서로 역방향인 구조 변환이다.",
+    "formulas": [
+      "(a+b)²=a²+2ab+b²",
+      "(a−b)²=a²−2ab+b²",
+      "(a+b)(a−b)=a²−b²",
+      "(x+a)(x+b)=x²+(a+b)x+ab",
+      "a³±b³=(a±b)(a²∓ab+b²)",
+      "(a+b)³=a³+3a²b+3ab²+b³"
+    ],
+    "principle": "한 변이 a+b인 정사각형을 네 조각으로 나누면 제곱 공식이 나타난다. 인수분해는 그 조각을 다시 모은다.",
+    "example": "99²=(100−1)²=9801.",
+    "curriculum": "세제곱 공식은 고1 연결. 넓이 모델, 암산, 패턴 일반화는 영재 활동용.",
+    "question": "101×99를 곱셈 공식으로 계산하라.",
+    "answer": "100²−1=9999."
+  },
+  {
+    "page": 11,
+    "title": "일차방정식과 연립방정식",
+    "grade": "중1~2",
+    "gifted": false,
+    "goal": "등식의 성질로 미지수를 고립시키고 두 조건의 공통해를 구한다.",
+    "formulas": [
+      "ax+b=0 → x=−b/a (a≠0)",
+      "양변에 같은 수 더하기·빼기",
+      "양변에 같은 0 아닌 수 곱하기·나누기",
+      "연립방정식: 대입법·가감법"
+    ],
+    "principle": "이항은 항을 옮기는 마술이 아니라 양변에 같은 연산을 수행한 결과다. 연립방정식의 해는 두 직선의 교점이다.",
+    "example": "2x+3=11 → 2x=8 → x=4.",
+    "curriculum": "일차방정식 중1, 연립일차방정식 중2. 해 없음과 무수히 많은 해의 경우도 확인한다.",
+    "question": "x+y=7, x−y=1을 풀어라.",
+    "answer": "2x=8 → x=4, y=3."
+  },
+  {
+    "page": 12,
+    "title": "이차방정식",
+    "grade": "중3 · 고1 공통수학1",
+    "gifted": false,
+    "goal": "인수분해, 완전제곱식, 근의 공식으로 해를 구한다.",
+    "formulas": [
+      "ax²+bx+c=0 (a≠0)",
+      "x=(−b±√(b²−4ac))/(2a)",
+      "D=b²−4ac",
+      "실근은 D>0일 때 2개, D=0일 때 중근, D<0일 때 없음",
+      "근의 합=−b/a, 곱=c/a"
+    ],
+    "principle": "완전제곱식을 만들면 근의 공식을 도출할 수 있다. 근은 그래프와 x축의 교점이다.",
+    "example": "x²−5x+6=(x−2)(x−3)=0 → 2, 3.",
+    "curriculum": "중3은 실근 중심, 고1은 복소근·판별식·근과 계수 관계로 확장한다.",
+    "question": "x²−6x+9=0의 근은?",
+    "answer": "x=3 (중근)."
+  },
+  {
+    "page": 13,
+    "title": "부등식",
+    "grade": "중2 · 고1 공통수학1",
+    "gifted": false,
+    "goal": "해의 범위를 수직선과 함께 나타낸다.",
+    "formulas": [
+      "a<b → a+c<b+c",
+      "c>0이면 ac<bc",
+      "c<0이면 ac>bc",
+      "ax+b>0의 해는 a의 부호에 따라 방향 결정",
+      "이차부등식은 근과 포물선의 부호 이용"
+    ],
+    "principle": "음수를 곱하면 수직선이 원점 기준으로 뒤집히므로 부등호 방향도 바뀐다.",
+    "example": "−2x>6 → x<−3.",
+    "curriculum": "중2 일차부등식, 고1 연립·이차부등식. 절댓값 부등식은 추가 연습.",
+    "question": "−3x+2≤11을 풀어라.",
+    "answer": "−3x≤9 → x≥−3."
+  },
+  {
+    "page": 14,
+    "title": "함수와 그래프",
+    "grade": "중1~3 · 고1 공통수학2",
+    "gifted": false,
+    "goal": "함수는 각 입력값에 출력값이 하나씩 대응하는 관계다.",
+    "formulas": [
+      "y=ax (정비례)",
+      "y=a/x (반비례, x≠0)",
+      "y=mx+b (일차함수, m≠0)",
+      "y=ax²+bx+c (a≠0)",
+      "정의역·치역",
+      "합성함수 f(g(x))",
+      "역함수는 일대일 대응에서 정의"
+    ],
+    "principle": "표에서 좌표를 찍고 연결한 뒤 변화 방향을 설명한다. 수직선이 그래프와 두 점 이상 만나면 y는 x의 함수가 아니다.",
+    "example": "y=2x−1에서 x=0,1,2이면 y=−1,1,3.",
+    "curriculum": "중1 좌표·정비례·반비례, 중2 일차함수, 중3 이차함수, 고1 합성·역함수·유리/무리함수.",
+    "question": "y=−2x+3의 y절편과 기울기는?",
+    "answer": "y절편 3, 기울기 −2."
+  },
+  {
+    "page": 15,
+    "title": "좌표평면과 좌표기하",
+    "grade": "중1 · 중2 · 고1 공통수학2",
+    "gifted": false,
+    "goal": "좌표 (x,y)는 가로 위치와 세로 위치를 순서대로 기록한다.",
+    "formulas": [
+      "제1사분면 (+,+)",
+      "제2사분면 (−,+)",
+      "제3사분면 (−,−)",
+      "제4사분면 (+,−)",
+      "x=0은 y축",
+      "y=0은 x축",
+      "기울기=(y2−y1)/(x2−x1) (x2≠x1)"
+    ],
+    "principle": "원점에서 먼저 x축 방향, 다음으로 y축 방향으로 이동한다. 한 칸을 4등분해 분수 좌표를 직접 찍는다.",
+    "example": "(−2,1/4)는 왼쪽 2, 위쪽 1/4이므로 제2사분면.",
+    "curriculum": "중1에서 축·사분면·순서쌍을 먼저 익히고 기울기는 중2. 축 위의 점은 어느 사분면에도 속하지 않는다.",
+    "question": "(−2,−1/4)와 (0,−2)는 각각 어디에 있는가?",
+    "answer": "제3사분면, y축 위."
+  },
+  {
+    "page": 16,
+    "title": "거리와 중점 공식",
+    "grade": "중2 · 고1 공통수학2",
+    "gifted": false,
+    "goal": "피타고라스 정리로 좌표상의 두 점 간 거리를 구한다.",
+    "formulas": [
+      "d=√((x2−x1)²+(y2−y1)²)",
+      "중점=((x1+x2)/2,(y1+y2)/2)",
+      "내분점 (m:n)=((nx1+mx2)/(m+n),(ny1+my2)/(m+n))"
+    ],
+    "principle": "가로 차·세로 차로 직각삼각형을 그린다. 중점은 각각의 좌표를 평균한 위치다.",
+    "example": "(−1,2),(3,5)의 거리 5, 중점 (1,3.5).",
+    "curriculum": "좌표 거리와 중점 공식화는 고1. 중2에서는 피타고라스로 직접 도출 가능.",
+    "question": "(0,0),(6,8)의 거리와 중점은?",
+    "answer": "10, (3,4)."
+  },
+  {
+    "page": 17,
+    "title": "직선의 방정식",
+    "grade": "중2 · 고1 공통수학2",
+    "gifted": false,
+    "goal": "기울기와 절편, 평행·수직 조건을 식으로 해석한다.",
+    "formulas": [
+      "y=mx+b",
+      "y−y1=m(x−x1)",
+      "Ax+By+C=0 ((A,B)≠(0,0))",
+      "평행: 기울기가 같고 서로 다른 직선",
+      "수직: m1m2=−1 (두 기울기가 유한할 때)",
+      "점과 직선 거리=절댓값(Ax0+By0+C)/√(A²+B²)"
+    ],
+    "principle": "기울기는 오른쪽으로 1만큼 이동할 때 y가 변한 양이다. 수직선 x=c는 y=mx+b로 쓸 수 없다.",
+    "example": "(1,3), 기울기 2인 직선: y=2x+1.",
+    "curriculum": "중2 일차함수, 고1 직선의 방정식·거리. 점기울기형 등 해외 표현은 일반화에 유용.",
+    "question": "y=3x+2에 수직이고 원점을 지나는 직선은?",
+    "answer": "y=−x/3."
+  },
+  {
+    "page": 18,
+    "title": "원의 공식",
+    "grade": "초6 · 중1·3 · 고1 공통수학2",
+    "gifted": true,
+    "goal": "원주·넓이·부채꼴·원의 방정식을 연결한다.",
+    "formulas": [
+      "C=2πr",
+      "A=πr²",
+      "호의 길이=2πr×θ/360°",
+      "부채꼴 넓이=πr²×θ/360°",
+      "(x−a)²+(y−b)²=r²",
+      "중심각=2×원주각 (같은 호에 대한 각)"
+    ],
+    "principle": "원주율은 원주/지름의 일정한 비율이다. 부채꼴은 중심각 비율만큼 떼어낸 원이다.",
+    "example": "반지름 6, 중심각 60°이면 호 길이 2π, 넓이 6π.",
+    "curriculum": "중3 원주각, 고1 원 방정식. 원의 넓이를 조각 재배열로 도출하는 활동은 영재 탐구.",
+    "question": "반지름 4인 원의 90° 부채꼴 넓이는?",
+    "answer": "4π."
+  },
+  {
+    "page": 19,
+    "title": "삼각형 공식",
+    "grade": "초5 · 중1~3 · 고등 대수",
+    "gifted": true,
+    "goal": "각과 변, 넓이와 높이의 관계를 다양한 방법으로 이해한다.",
+    "formulas": [
+      "내각 합=180°",
+      "S=bh/2",
+      "직각삼각형 a²+b²=c²",
+      "헤론: S=√(s(s−a)(s−b)(s−c)), s=(a+b+c)/2",
+      "S=ab sin C/2",
+      "정삼각형 S=√3 a²/4"
+    ],
+    "principle": "같은 삼각형 두 개를 평행사변형으로 합치면 밑변×높이의 절반이 된다. 빗변은 직각과 마주 보는 변이다.",
+    "example": "3,4,5 삼각형: 높이 4, 밑변 3이면 넓이 6.",
+    "curriculum": "헤론 공식은 필수 공식이라기보다 영재 심화. 사인법칙·코사인법칙은 고등 대수, 피타고라스 중2.",
+    "question": "변 5,5,6인 이등변삼각형 넓이는?",
+    "answer": "높이 √(25−9)=4, 넓이 12."
+  },
+  {
+    "page": 20,
+    "title": "사각형 공식",
+    "grade": "초4~5 · 중2",
+    "gifted": true,
+    "goal": "사각형의 포함 관계와 각 도형의 넓이 공식을 비교한다.",
+    "formulas": [
+      "직사각형 S=ab",
+      "정사각형 S=a²",
+      "평행사변형 S=bh",
+      "사다리꼴 S=(a+b)h/2",
+      "마름모 S=d1d2/2",
+      "연꼴도 대각선이 수직이면 S=d1d2/2"
+    ],
+    "principle": "잘라 옮기면 평행사변형은 직사각형이 된다. 마름모의 대각선은 서로 수직으로 이등분한다.",
+    "example": "윗변 5, 아랫변 9, 높이 4 사다리꼴의 넓이는 28.",
+    "curriculum": "연꼴과 등변사다리꼴 분류는 확장. 사다리꼴의 정의는 평행한 변의 쌍이 적어도 하나인지 정확히 규정한다.",
+    "question": "대각선 길이가 8, 6인 마름모 넓이는?",
+    "answer": "24."
+  },
+  {
+    "page": 21,
+    "title": "다각형 공식",
+    "grade": "초4~5 · 중1",
+    "gifted": true,
+    "goal": "변의 수에 따른 각도·대각선 수·대칭의 규칙을 일반화한다.",
+    "formulas": [
+      "내각 합=(n−2)×180°",
+      "볼록다각형 외각 합=360°",
+      "정n각형 한 내각=(n−2)×180°/n",
+      "대각선 수=n(n−3)/2",
+      "정다각형 넓이=둘레×내접원 반지름/2"
+    ],
+    "principle": "한 꼭짓점에서 삼각형 n−2개로 나누고, 대각선은 각 꼭짓점에서 n−3개를 세면 두 번씩 센다.",
+    "example": "정육각형 내각 120°, 대각선 9개.",
+    "curriculum": "오목다각형·방향 있는 외각·별다각형은 영재 탐구. 내각 합 공식은 단순다각형에 적용.",
+    "question": "정십각형의 대각선은 몇 개인가?",
+    "answer": "10×7/2=35."
+  },
+  {
+    "page": 22,
+    "title": "둘레 공식",
+    "grade": "초3~6",
+    "gifted": false,
+    "goal": "도형 경계의 길이를 모두 더한다.",
+    "formulas": [
+      "정사각형 P=4a",
+      "직사각형 P=2(a+b)",
+      "삼각형 P=a+b+c",
+      "정n각형 P=na",
+      "원 C=2πr",
+      "반원 전체 둘레=πr+2r"
+    ],
+    "principle": "공유하는 내부 선분은 외곽 경계가 아니다. 복합도형은 외곽만 따라가며 잰다.",
+    "example": "가로 7, 세로 3 직사각형 둘레 20.",
+    "curriculum": "둘레와 넓이의 단위 구분, 같은 둘레에서 넓이가 달라지는 문제를 보강한다.",
+    "question": "반지름 5인 반원의 전체 둘레는?",
+    "answer": "5π+10."
+  },
+  {
+    "page": 23,
+    "title": "평면도형의 넓이",
+    "grade": "초5~6 · 중1",
+    "gifted": true,
+    "goal": "기준 단위 정사각형의 개수를 직접 세거나 등적변형으로 구한다.",
+    "formulas": [
+      "직사각형 ab",
+      "삼각형 bh/2",
+      "평행사변형 bh",
+      "사다리꼴 (a+b)h/2",
+      "마름모 d1d2/2",
+      "원 πr²",
+      "반원 πr²/2",
+      "정다각형 P×내접원 반지름/2"
+    ],
+    "principle": "동일 넓이는 자르고 옮겨도 유지된다. 복합도형은 더하기와 빼기로 분해한다.",
+    "example": "가로 10 세로 8 직사각형에서 반지름 2 원을 잘라낸 넓이 80−4π.",
+    "curriculum": "정다각형 일반화·격자점 넓이(픽 정리)는 영재 확장, 공식 자체는 교과용.",
+    "question": "밑변 12 높이 7의 삼각형 넓이는?",
+    "answer": "42."
+  },
+  {
+    "page": 24,
+    "title": "입체도형의 겉넓이",
+    "grade": "초6 · 중1",
+    "gifted": false,
+    "goal": "모든 겉면의 넓이를 더하고 전개도로 확인한다.",
+    "formulas": [
+      "정육면체 S=6a²",
+      "직육면체 S=2(ab+bc+ca)",
+      "직각기둥 S=2B+Ph",
+      "원기둥 S=2πr²+2πrh",
+      "직각원뿔 S=πr²+πrl",
+      "정각뿔 S=B+Pl/2",
+      "구 S=4πr²"
+    ],
+    "principle": "원기둥 옆면을 펼치면 가로 2πr, 세로 h인 직사각형이다. 원뿔 옆면은 부채꼴이다.",
+    "example": "반지름 3, 높이 5 원기둥은 48π.",
+    "curriculum": "각뿔의 l은 같은 옆면 높이일 때만 적용. 구는 밑면이 없다. 원뿔 모선 l과 수직 높이 h를 구별한다.",
+    "question": "한 변 4인 정육면체 겉넓이는?",
+    "answer": "96."
+  },
+  {
+    "page": 25,
+    "title": "입체도형의 부피",
+    "grade": "초6 · 중1",
+    "gifted": false,
+    "goal": "밑면 넓이 B와 수직 높이 h를 이용하여 공간의 크기를 구한다.",
+    "formulas": [
+      "정육면체 V=a³",
+      "직육면체 V=abc",
+      "기둥 V=Bh",
+      "원기둥 V=πr²h",
+      "각뿔·원뿔 V=Bh/3",
+      "구 V=4πr³/3",
+      "반구 V=2πr³/3"
+    ],
+    "principle": "같은 밑넓이와 높이의 뿔과 기둥은 부피가 1:3이다. 모형에 물이나 모래를 채워 비교한다.",
+    "example": "반지름 3 높이 4인 원뿔 부피는 12π.",
+    "curriculum": "초6 직육면체, 중1 기둥·뿔·구. 모선은 부피 계산에 쓰는 높이가 아니다.",
+    "question": "반지름 3인 구의 부피는?",
+    "answer": "36π."
+  },
+  {
+    "page": 26,
+    "title": "삼각비",
+    "grade": "중3 · 고등 대수",
+    "gifted": false,
+    "goal": "직각삼각형에서 각이 같으면 대응하는 변의 비가 일정하다.",
+    "formulas": [
+      "sin θ=대변/빗변",
+      "cos θ=인접변/빗변",
+      "tan θ=대변/인접변",
+      "sin 30°=1/2",
+      "cos 60°=1/2",
+      "tan 45°=1",
+      "tan θ=sin θ/cos θ (cos θ≠0)"
+    ],
+    "principle": "닮음 때문에 크기가 달라도 삼각비는 일정하다. 각을 먼저 고르고 대변과 인접변을 찾는다.",
+    "example": "직각변 3,4 빗변 5에서 3과 마주 보는 각의 sin=3/5.",
+    "curriculum": "중3 예각 삼각비와 활용, 고등 대수에서 일반각·호도법·삼각함수. sec·csc·cot은 확장.",
+    "question": "빗변 10, 각 30°의 대변 길이는?",
+    "answer": "5."
+  },
+  {
+    "page": 27,
+    "title": "삼각함수 항등식",
+    "grade": "고등 대수 · 미적분Ⅱ",
+    "gifted": false,
+    "goal": "삼각함수의 관계를 단위원과 덧셈정리로 유도한다.",
+    "formulas": [
+      "sin²x+cos²x=1",
+      "tan x=sin x/cos x",
+      "sin(a±b)=sin a cos b±cos a sin b",
+      "cos(a±b)=cos a cos b∓sin a sin b",
+      "sin 2x=2sin x cos x",
+      "cos 2x=cos²x−sin²x"
+    ],
+    "principle": "단위원 위 점 (cos x,sin x)의 원점 거리가 1인 사실에서 첫 항등식이 나온다.",
+    "example": "sin x=3/5, x가 제1사분면이면 cos x=4/5.",
+    "curriculum": "기본 삼각함수는 대수, 덧셈정리·미분 연결은 미적분Ⅱ. 역삼각함수나 복잡한 항등식은 정규 범위 밖 확장.",
+    "question": "sin 45° cos 45°의 두 배는?",
+    "answer": "1."
+  },
+  {
+    "page": 28,
+    "title": "로그",
+    "grade": "고등 대수",
+    "gifted": false,
+    "goal": "로그는 밑의 몇 제곱이 주어진 수인지 묻는 연산이다.",
+    "formulas": [
+      "log_a x=y ↔ a^y=x (a>0,a≠1,x>0)",
+      "log_a(MN)=log_a M+log_a N",
+      "log_a(M/N)=log_a M−log_a N",
+      "log_a(M^k)=k log_a M",
+      "log_a b=log_c b/log_c a (c>0,c≠1)"
+    ],
+    "principle": "지수법칙의 곱셈이 로그의 덧셈이 된다. 진수는 양수이며 밑 1은 허용되지 않는다.",
+    "example": "log_2 32=5.",
+    "curriculum": "상용로그와 자연로그는 대수·미적분Ⅱ 연결. log(a+b)를 분리할 수 없다.",
+    "question": "log_3 81+log_3(1/3)은?",
+    "answer": "4−1=3."
+  },
+  {
+    "page": 29,
+    "title": "수열과 급수",
+    "grade": "고등 대수 · 미적분Ⅱ",
+    "gifted": true,
+    "goal": "나열의 규칙을 일반항과 합으로 나타낸다.",
+    "formulas": [
+      "등차 a_n=a_1+(n−1)d",
+      "S_n=n(a_1+a_n)/2",
+      "등비 a_n=a_1r^(n−1)",
+      "S_n=a_1(1−r^n)/(1−r) (r≠1)",
+      "r=1이면 S_n=na_1",
+      "무한등비급수 S=a_1/(1−r) (절댓값 r<1)",
+      "∑k=n(n+1)/2"
+    ],
+    "principle": "등차합은 앞뒤 항을 짝지어 같은 합을 만든다. 등비합은 r배한 식과 빼서 중간항을 소거한다.",
+    "example": "2+4+6+8+10=5×(2+10)/2=30.",
+    "curriculum": "유한 수열은 대수, 급수 수렴은 미적분Ⅱ. 초등 규칙 찾기와 가우스 합은 영재 활동으로 선행 없이 탐구.",
+    "question": "1+2+4+8+16의 합은?",
+    "answer": "31."
+  },
+  {
+    "page": 30,
+    "title": "확률",
+    "grade": "중2 · 고등 확률과 통계",
+    "gifted": true,
+    "goal": "가능한 결과의 구조를 세고 불확실성을 수로 표현한다.",
+    "formulas": [
+      "동일하게 가능한 결과에서 P(A)=유리한 경우/전체 경우",
+      "P(A의 여사건)=1−P(A)",
+      "P(A∪B)=P(A)+P(B)−P(A∩B)",
+      "P(A｜B)=P(A∩B)/P(B) (P(B)>0)",
+      "독립이면 P(A∩B)=P(A)P(B)",
+      "nCr=n!/(r!(n−r)!)"
+    ],
+    "principle": "겹치는 경우를 두 번 세지 않는다. 조건부 확률은 표본공간을 조건에 맞게 줄인다.",
+    "example": "공정한 주사위에서 짝수 또는 3 이상: {2,3,4,5,6}, 확률 5/6.",
+    "curriculum": "중2 경우의 수·확률, 고1 순열조합, 고등 확통 조건부 확률. 몬티홀·조건 변화·경로 세기는 영재 활동.",
+    "question": "동전 두 개를 공정하고 독립적으로 던질 때 앞면이 정확히 하나 나올 확률은?",
+    "answer": "HT, TH 두 가지이므로 1/2."
+  },
+  {
+    "page": 31,
+    "title": "통계",
+    "grade": "초5~6 · 중1·3 · 고등 확률과 통계",
+    "gifted": false,
+    "goal": "자료의 중심과 흩어진 정도를 구분하고 해석한다.",
+    "formulas": [
+      "평균=∑x/n",
+      "중앙값=정렬 후 가운데 값(짝수면 중앙 두 값의 평균)",
+      "최빈값=가장 많이 나온 값",
+      "범위=최댓값−최솟값",
+      "자료 분산=∑(x−평균)²/n",
+      "표준편차=√분산",
+      "표본분산의 불편추정량은 분모 n−1 (n>1)"
+    ],
+    "principle": "극단값에 평균은 영향을 많이 받지만 중앙값은 비교적 덜 받는다. 분산은 편차의 제곱 평균이다.",
+    "example": "1,2,2,3,12의 평균 4, 중앙값 2, 최빈값 2.",
+    "curriculum": "초등 평균·그래프, 중1 대표값, 중3 산포도·산점도 및 상관관계; 표본통계는 고등 확통과 확장.",
+    "question": "2,4,6의 평균과 자료 분산은?",
+    "answer": "4, (4+0+4)/3=8/3."
+  },
+  {
+    "page": 32,
+    "title": "집합의 기초",
+    "grade": "고1 공통수학2 · 초등 영재",
+    "gifted": true,
+    "goal": "조건을 만족하는 대상을 모으고 포함·교집합·합집합을 표현한다.",
+    "formulas": [
+      "a∈A: 원소",
+      "A⊆B: 부분집합",
+      "A∪B: 합집합",
+      "A∩B: 교집합",
+      "A의 여집합: 전체집합에서 A 제외",
+      "n(A∪B)=n(A)+n(B)−n(A∩B)",
+      "n원소 집합의 부분집합 수=2^n"
+    ],
+    "principle": "벤다이어그램으로 겹치는 영역을 표시한다. 분류 기준을 바꾸면 같은 대상의 소속도 달라질 수 있다.",
+    "example": "A={1,2,3}, B={3,4}이면 A∩B={3}, A∪B={1,2,3,4}.",
+    "curriculum": "형식적 집합과 명제는 고1. 분류·벤다이어그램·포함배제는 초등 영재 활동으로 구성할 수 있다.",
+    "question": "두 집합의 원소가 8개, 6개이고 공통 원소 3개면 합집합은?",
+    "answer": "8+6−3=11개."
+  },
+  {
+    "page": 33,
+    "title": "미적분: 극한",
+    "grade": "고등 미적분Ⅰ·Ⅱ",
+    "gifted": false,
+    "goal": "함숫값과 가까워지는 값을 구별한다.",
+    "formulas": [
+      "lim(x→a) f(x)=L",
+      "좌극한=우극한일 때 양쪽 극한 존재",
+      "연속: lim(x→a) f(x)=f(a)",
+      "합·곱의 극한법칙",
+      "몫 극한은 분모 극한≠0",
+      "lim(x→0) sin x/x=1 (라디안)"
+    ],
+    "principle": "가까워지는 위치의 값이 꼭 그 점의 함수값과 같지는 않다. 약분은 x≠a에서 한 뒤 극한을 구한다.",
+    "example": "lim(x→2)(x²−4)/(x−2)=lim(x→2)(x+2)=4.",
+    "curriculum": "함수 극한·연속은 미적분Ⅰ, 삼각함수 등의 극한은 미적분Ⅱ. 엄밀한 ε-δ 정의는 대학 심화.",
+    "question": "lim(x→3)(x²−9)/(x−3)은?",
+    "answer": "6."
+  },
+  {
+    "page": 34,
+    "title": "미분 공식",
+    "grade": "고등 미적분Ⅰ·Ⅱ",
+    "gifted": false,
+    "goal": "순간변화율과 그래프의 접선 기울기를 구한다.",
+    "formulas": [
+      "f'(x)=lim(h→0)(f(x+h)−f(x))/h",
+      "(x^n)'=nx^(n−1)",
+      "(fg)'=f'g+fg'",
+      "(f/g)'=(f'g−fg')/g²",
+      "(f(g(x)))'=f'(g(x))g'(x)",
+      "(sin x)'=cos x",
+      "(cos x)'=−sin x",
+      "(e^x)'=e^x",
+      "(ln x)'=1/x (x>0)"
+    ],
+    "principle": "평균변화율의 구간을 줄여 한 점의 접선 기울기로 접근한다. 미분가능하면 연속이지만 역은 항상 성립하지 않는다.",
+    "example": "f(x)=x³−2x이면 f'(x)=3x²−2, x=2에서 10.",
+    "curriculum": "미적분Ⅰ은 다항함수 중심, 미적분Ⅱ는 합성·몫·지수·로그·삼각함수 미분으로 확장한다.",
+    "question": "f(x)=2x³−5x²+1의 도함수는?",
+    "answer": "6x²−10x."
+  },
+  {
+    "page": 35,
+    "title": "적분 공식",
+    "grade": "고등 미적분Ⅰ·Ⅱ",
+    "gifted": false,
+    "goal": "미분의 역연산과 구간에서의 누적량을 연결한다.",
+    "formulas": [
+      "∫x^n dx=x^(n+1)/(n+1)+C (n≠−1)",
+      "∫1/x dx=ln(절댓값 x)+C (x≠0인 구간)",
+      "∫e^x dx=e^x+C",
+      "∫sin x dx=−cos x+C",
+      "∫cos x dx=sin x+C",
+      "정적분 ∫[a,b]f(x)dx=F(b)−F(a) (f 연속, F'=f)"
+    ],
+    "principle": "부정적분은 원시함수의 모임, 정적분은 부호 있는 누적량이다. 넓이를 구할 때 x축 아래는 부호를 바꾼다.",
+    "example": "∫[0,2]x dx=[x²/2]에서 2가 된다.",
+    "curriculum": "미적분Ⅰ 다항함수 적분, 미적분Ⅱ 치환·부분적분 및 다양한 함수 적분. 적분상수 C는 부정적분에서 필요하다.",
+    "question": "∫[0,3]2x dx는?",
+    "answer": "9."
+  },
+  {
+    "page": 36,
+    "title": "수학 기호 사전",
+    "grade": "초등~고등",
+    "gifted": false,
+    "goal": "기호를 읽고 수학 문장으로 옮기는 능력을 기른다.",
+    "formulas": [
+      "= 같음 / ≠ 같지 않음 / ≈ 근삿값",
+      "<,>,≤,≥ 대소 관계",
+      "∈ 원소 / ⊆ 부분집합 / ∅ 공집합",
+      "∪ 합집합 / ∩ 교집합",
+      "∑ 합 / ∫ 적분 / ∞ 무한",
+      "π 원주율 / √ 제곱근 / 절댓값 x 절댓값",
+      "∀ 모든 / ∃ 존재"
+    ],
+    "principle": "기호의 뜻뿐 아니라 적용 대상과 조건을 함께 읽는다. ∞는 보통 실수가 아니다.",
+    "example": "x≤3은 x가 3보다 작거나 같다는 뜻이다.",
+    "curriculum": "분수·부등호는 초·중등에서, 집합·논리 기호는 고등에서 도입. 영어 원문 기호와 한국 용어를 연결한다.",
+    "question": "x∈A와 {x}⊆A는 어떻게 다른가?",
+    "answer": "첫 식은 x가 A의 원소, 둘째 식은 x 하나를 가진 집합이 A의 부분집합이라는 뜻이며 서로 동치."
+  }
+];
+const $=id=>document.getElementById(id);let list=[],current=0,student=false;
+const set=(id,v)=>$(id).textContent=v;
+function show(){const x=list[current];$('lesson').hidden=!x;$('empty').hidden=!!x;if(!x)return;set('meta',x.grade);$('badge').hidden=!x.gifted;for(const id of ['title','goal','principle','example','curriculum','question','answer'])set(id,x[id]);$('formulas').replaceChildren(...x.formulas.map(f=>{const li=document.createElement('li');li.textContent=f;return li}));$('answer').hidden=true;$('show').setAttribute('aria-expanded','false');$('prev').disabled=current===0;$('next').disabled=current===list.length-1;for(const [i,b] of [...$('list').children].entries())b.setAttribute('aria-current',String(i===current))}
+function filter(){let s=$('search').value.trim().toLowerCase(),g=$('grade').value,k=$('gift').value;list=lessons.filter(x=>(!s||JSON.stringify(x).toLowerCase().includes(s))&&(!g||x.grade.includes(g))&&(!k||(k==='gifted'?x.gifted:!x.gifted)));current=0;set('count',list.length+'개 개념');$('list').replaceChildren(...list.map((x,i)=>{let b=document.createElement('button'),small=document.createElement('small');b.className='lesson';b.textContent=x.page+'. '+x.title;small.textContent=x.grade+(x.gifted?' · 영재·사고력':'');b.append(small);b.onclick=()=>{current=i;show()};return b}));show()}
+$('search').oninput=filter;$('grade').onchange=filter;$('gift').onchange=filter;$('prev').onclick=()=>{if(current>0){current--;show()}};$('next').onclick=()=>{if(current+1<list.length){current++;show()}};$('show').onclick=()=>{let a=$('answer');a.hidden=!a.hidden;$('show').setAttribute('aria-expanded',String(!a.hidden))};$('mode').onclick=()=>{student=!student;document.querySelectorAll('.teacherOnly').forEach(e=>e.hidden=student);set('mode',student?'교사 화면':'학생 화면')};filter();
+</script></body></html>
