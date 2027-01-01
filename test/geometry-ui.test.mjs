@@ -31,5 +31,5 @@ test('geometry topics, navigation, answer and private PDF selection',()=>{
  get('clearPdf').onclick();assert.equal(get('pdfControls').hidden,true);assert.deepEqual(revoked,['blob:local']);
  get('search').value='';get('search').oninput();get('group').value='32';get('group').onchange();assert.equal(get('list').children.length,3);
  get('next').onclick();assert.match(get('title').textContent,/중점/);
- get('level').value='확장';get('level').onchange();assert.equal(get('list').children.length,1);assert.match(get('title').textContent,/수직/);
+ get('group').value='';get('group').onchange();get('giftFilter').value='gifted';get('giftFilter').onchange();assert.equal(get('list').children.length,12);assert.equal(get('giftBadge').hidden,false);get('giftFilter').value='';get('giftFilter').onchange();get('group').value='32';get('group').onchange();get('level').value='확장';get('level').onchange();assert.equal(get('list').children.length,1);assert.match(get('title').textContent,/수직/);
 });
